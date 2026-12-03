@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Бангкок 2026 — Рикка и Лена</title>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #131519;
+      --surface-2: #1a1d24;
+      --border: #252932;
+      --border-strong: #343a47;
+      --text: #f0f2f5;
+      --text-muted: #969da9;
+      --text-dim: #666e7c;
+      --accent: #e4e7ec;
+      --warn-bg: #261d12;
+      --warn-border: #5a3e1b;
+      --warn-text: #f3c178;
+      --ok-bg: #11221a;
+      --ok-border: #224d39;
+      --ok-text: #7bdba9;
+      --new-bg: #151e2e;
+      --new-border: #2c446e;
+      --new-text: #8ab4f8;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 15px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Top sticky header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 12, 14, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 13px;
+      margin-left: 6px;
+    }
+
+    .progress-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .nav-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-tab.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 14px calc(48px + var(--safe-bottom));
+    }
+
+    /* Search & mood filters */
+    .controls {
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 15px;
+      padding: 11px 38px 11px 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .mood-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .mood-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mood-chip {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .mood-chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Day card */
+    .day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .day-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    .day-header {
+      width: 100%;
+      text-align: left;
+      padding: 14px 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .day-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-date {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .day-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .badge-new {
+      background: var(--new-bg);
+      border-color: var(--new-border);
+      color: var(--new-text);
+    }
+
+    .badge-must {
+      background: #23262f;
+      border-color: #3e4556;
+      color: #f0f2f5;
+    }
+
+    .day-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .day-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .day-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .day-body {
+      display: none;
+      padding: 0 14px 16px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .day-card.open .day-body {
+      display: block;
+    }
+
+    /* Info boxes inside day */
+    .info-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .info-box strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .info-box.alert {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .info-box.alert strong {
+      color: #ffe0b2;
+    }
+
+    /* Map action buttons */
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      min-height: 40px;
+      transition: background 0.15s;
+    }
+
+    .btn:active {
+      opacity: 0.78;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      min-height: 32px;
+    }
+
+    /* Stops list */
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stop-item {
+      display: flex;
+      gap: 11px;
+      padding: 11px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+
+    .stop-item.done {
+      opacity: 0.52;
+      border-color: #1c2026;
+    }
+
+    .stop-item.done .stop-name {
+      text-decoration: line-through;
+    }
+
+    .check-btn {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+    }
+
+    .stop-item.done .check-btn {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    .stop-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stop-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stop-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .stop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 5px 0 6px;
+    }
+
+    .stop-desc {
+      font-size: 13.5px;
+      color: #cfd4dc;
+      margin: 0 0 6px;
+    }
+
+    .stop-details {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stop-footer {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Info Tab */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .section-card h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cfd4dc;
+      font-size: 13.5px;
+    }
+
+    .section-card li {
+      margin-bottom: 7px;
+    }
+
+    .section-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-card strong {
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-tools {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">Бангкок 2026 <span>Рикка и Лена</span></div>
+        <div class="progress-pill" id="globalProgress">0 / 0</div>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="routes">Маршруты</button>
+        <button class="nav-tab" data-tab="info">Транспорт и заметки</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: ROUTES -->
+    <section id="tab-routes">
+      <div class="controls">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="Поиск по местам, еде, районам..." />
+          <button id="searchClear" class="search-clear" type="button">Сброс</button>
+        </div>
+        <div class="mood-bar" id="moodBar">
+          <button class="mood-chip active" data-mood="all">Все дни</button>
+          <button class="mood-chip" data-mood="food">Еда и рынки</button>
+          <button class="mood-chip" data-mood="vintage">Винтаж</button>
+          <button class="mood-chip" data-mood="photo">Архитектура и фото</button>
+          <button class="mood-chip" data-mood="art">Искусство и дизайн</button>
+          <button class="mood-chip" data-mood="parks">Вараны и парки</button>
+          <button class="mood-chip" data-mood="near">Рядом с домом</button>
+          <button class="mood-chip" data-mood="chill">Спокойный день</button>
+        </div>
+      </div>
+
+      <div class="day-list" id="dayList"></div>
+      <div class="empty-state hidden" id="emptyState">Ничего не найдено по текущему фильтру.</div>
+
+      <div class="footer-tools">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btnExpandAll">Раскрыть все</button>
+          <button class="btn btn-sm" id="btnCollapseAll">Свернуть все</button>
+          <button class="btn btn-sm" id="btnExport">Поделиться прогрессом</button>
+          <button class="btn btn-sm" id="btnImport">Загрузить прогресс</button>
+        </div>
+        <button class="btn btn-sm" id="btnReset" style="color: var(--warn-text);">Сбросить галочки</button>
+      </div>
+      <p class="muted-note">Галочки сохраняются локально в браузере телефона. Ни один маршрут заранее не отмечен как пройденный.</p>
+    </section>
+
+    <!-- TAB 2: PRACTICAL INFO -->
+    <section id="tab-info" class="hidden">
+      <div class="section-card">
+        <h2>Праздники в Таиланде (декабрь 2026)</h2>
+        <ul>
+          <li><strong>5 декабря (сб)</strong> — День отца / День рождения короля Рамы IX. На Chatuchak и в Red Building будет плотнее, чем обычно — лучше приезжать к 09:30–10:00.</li>
+          <li><strong>6 декабря (вс)</strong> — репетиция королевской кремации: <strong>Grand Palace закрыт</strong>. Не переносите Маршрут 2 (Старый город) на воскресенье.</li>
+          <li><strong>7 декабря (пн)</strong> — перенесённый гос. выходной за 5 декабря. Парки и торговые центры будут оживлённее обычного понедельника.</li>
+          <li><strong>10 декабря (чт)</strong> — День Конституции (выходной). Очереди в популярные места на Banthat Thong (особенно Jeh O Chula) будут длиннее.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>Транспорт от дома: Soi Sathon 21 (5–24 декабря)</h2>
+        <ul>
+          <li><strong>Главная выгода новой локации:</strong> вы прямо на восточном берегу между <strong>BTS Saphan Taksin</strong> (~5–7 мин пешком на запад) и <strong>BTS Surasak</strong> (~5–7 мин на восток). Прямая ветка BTS Silom Line без пересадки на Gold Line.</li>
+          <li><strong>Sathorn Pier (Central Pier, у BTS Saphan Taksin):</strong> главный речной хаб города. Отсюда идут лодки Chao Phraya Express (оранжевый флаг, ~16 THB) прямо к Si Phraya (Talat Noi), Tha Chang (Grand Palace), Wat Arun и Phra Arthit (Banglamphu), плюс паром до ICONSIAM (8 THB, 5 мин).</li>
+          <li><strong>Пешком от порога:</strong> весь Маршрут 7 (Bang Rak, Jok Prince, Prachak Roasted Duck, Assumption Cathedral, TCDC, Sri Maha Mariamman, Mahanakhon) теперь в 5–20 минутах пешком.</li>
+          <li><strong>Бонус рядом с домом (на юг ~15 мин пешком):</strong> <strong>Kuay Jab Mr. Joe</strong> на Chan Rd (Michelin Bib Gourmand — хрустящая свинина и перечный суп с рисовой лапшой). <a href="https://www.google.com/maps/search/?api=1&query=Kuay+Jab+Mr+Joe+Bangkok" target="_blank" style="text-decoration:underline;">Открыть на карте</a></li>
+          <li><strong>День переезда (сб, 5 декабря):</strong> заезд после 15:00 — не пытайтесь в этот день ехать в Chatuchak с чемоданами, его легко перенести на вс 6 декабря или следующие выходные (12–13 декабря), тем более вы в городе до 24-го.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>Новые находки на свободный день (13 декабря)</h2>
+        <ul>
+          <li><strong>Treasure Factory (Sukhumvit 39 или On Nut)</strong> — японская сеть кондиционируемых секонд-хендов: одежда, сумки, аксессуары, винтажная техника. Спокойнее и чище рынков. <a href="https://www.google.com/maps/search/?api=1&query=Treasure+Factory+Sukhumvit+39" target="_blank" style="text-decoration:underline;">Открыть на карте</a></li>
+          <li><strong>Pattavikorn Market</strong> — гигантский бюджетный секонд-хенд (вещи от 20–50 THB), но ехать 60–80 мин на Grab — только если Red Building и Srinakarin не хватило. <a href="https://www.google.com/maps/search/?api=1&query=Pattavikorn+Market+Bangkok" target="_blank" style="text-decoration:underline;">Открыть на карте</a></li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h2>Комфорт и ограничения (без лишней тревоги)</h2>
+        <ul>
+          <li><strong>Парки (Lumphini, Benjakitti, Queen Sirikit, Rot Fai):</strong> держитесь широких асфальтовых дорожек и верхних металлических скайвоков. Вараны в Lumphini обычно у воды и на открытых газонах — наблюдайте с дистанции, не кормите.</li>
+          <li><strong>Chatuchak:</strong> обходите сектор животных (секции 11, 13, 15).</li>
+          <li><strong>Каналы Thonburi:</strong> гуляем только по открытым рядам рынка Khlong Lat Mayom и благоустроенной набережной у Artist's House; дикие лодочные туры исключены.</li>
+          <li><strong>Архив исключённого:</strong> остров Bang Krachao (Sri Nakhon Khuean Khan Park, Bang Nam Phueng, Bangkok Tree House) и заросшие участки Khlong Banglamphu исключены из программы.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ROUTES = [
+      {
+        id: "day-1",
+        num: 1,
+        date: "03.12 · Четверг",
+        title: "Talat Noi — Song Wat — Chinatown",
+        color: "#e53935",
+        time: "13:00–21:00",
+        walk: "3,5–4,5 км",
+        budget: "500–900 THB/чел (без баров)",
+        moods: ["food", "photo", "art", "near"],
+        warning: "Не переносить на понедельник (So Heng Tai закрыт). Маршрут выстроен линейно с юга на север от причала Si Phraya — без зигзагов.",
+        transportIn: "С 5 декабря (от Soi Sathon 21): 1 остановка на лодке от Sathorn Pier до Si Phraya Pier (~5 мин) или 15–20 мин пешком по Charoen Krung.",
+        transportOut: "MRT Wat Mangkon -> пересадка на BTS Silom до Surasak/Saphan Taksin, или Grab 10–15 мин (~80–120 THB).",
+        mapRoutes: [
+          {
+            label: "Маршрут 1/2: Si Phraya -> Song Wat",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Si+Phraya+Pier+Bangkok&destination=Song+Wat+Road+Bangkok&waypoints=Warehouse+30+Bangkok%7CRiver+City+Bangkok%7CHoly+Rosary+Church+Bangkok%7CMother+Roaster+Talat+Noi%7CSo+Heng+Tai+Mansion&travelmode=walking"
+          },
+          {
+            label: "Маршрут 2/2: Song Wat -> Soi Nana",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Song+Wat+Road+Bangkok&destination=Teens+of+Thailand+Bangkok&waypoints=Wat+Mangkon+Kamalawat%7CYaowarat+Road+Bangkok&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d1-s1",
+            name: "Warehouse 30",
+            priority: "ОПЦИЯ",
+            isNew: false,
+            moved: "Перенесено из Маршрута 7",
+            time: "13:00–13:35",
+            walkFromPrev: "5 мин от причала Si Phraya",
+            desc: "Старые склады времён Второй мировой, переделанные в галереи, винтажные и дизайнерские лавки и кофейни.",
+            verified: "Оценка: ~11:00–20:00, вход бесплатный.",
+            url: "https://www.google.com/maps/search/?api=1&query=Warehouse+30+Bangkok"
+          },
+          {
+            id: "d1-s2",
+            name: "River City Bangkok",
+            priority: "ОПЦИЯ",
+            time: "13:40–14:20",
+            walkFromPrev: "5 мин пешком",
+            desc: "Выставочный центр у реки с современным искусством, антикварными галереями и кондиционером.",
+            verified: "Оценка: ~10:00–20:00. Основные галереи бесплатны, отдельные выставки платные.",
+            url: "https://www.google.com/maps/search/?api=1&query=River+City+Bangkok"
+          },
+          {
+            id: "d1-s3",
+            name: "Holy Rosary Church",
+            priority: "ОПЦИЯ",
+            time: "14:25–14:40",
+            walkFromPrev: "4 мин пешком",
+            desc: "Белая неоготическая католическая церковь на берегу реки посреди старого китайского квартала. Достаточно осмотреть снаружи.",
+            verified: "Свободный осмотр снаружи.",
+            url: "https://www.google.com/maps/search/?api=1&query=Holy+Rosary+Church+Bangkok"
+          },
+          {
+            id: "d1-s4",
+            name: "Talat Noi Street Art + Mother Roaster",
+            priority: "MUST",
+            time: "14:45–15:35",
+            walkFromPrev: "3 мин пешком",
+            desc: "Кинематографичные улочки с граффити, старыми автомастерскими, ржавым Fiat 500 и кофейней Mother Roaster на 2-м этаже.",
+            verified: "Проверено (Mother Roaster): ср–сб ~09:30–17:30, вс до 17:00. Комфорт: только открытые проходные улицы.",
+            url: "https://www.google.com/maps/search/?api=1&query=Mother+Roaster+Talat+Noi"
+          },
+          {
+            id: "d1-s5",
+            name: "So Heng Tai Mansion",
+            priority: "ОПЦИЯ",
+            time: "15:40–16:00",
+            walkFromPrev: "4 мин пешком",
+            desc: "200-летний китайский особняк с бассейном для дайвинга прямо во внутреннем дворике.",
+            verified: "Проверено: вт–пт 09:00–18:00, сб–вс 09:00–21:00, пн выходной. Вход за покупку напитка.",
+            url: "https://www.google.com/maps/search/?api=1&query=So+Heng+Tai+Mansion"
+          },
+          {
+            id: "d1-s6",
+            name: "Song Wat Road + Urai Braised Goose",
+            priority: "MUST",
+            isNew: true,
+            time: "16:05–17:15",
+            walkFromPrev: "8–10 мин пешком",
+            desc: "Самая стильная историческая улица Бангкока: купеческие склады, галерея Play Art House, кофейни. По еде: тушёный гусь в Urai и паровые булочки Gu Long Bao (новое).",
+            verified: "Проверено (Urai): 10:00–13:00 и 16:00–19:00 (быстро распродаётся — приходите к 16:00).",
+            url: "https://www.google.com/maps/search/?api=1&query=Song+Wat+Road+Bangkok"
+          },
+          {
+            id: "d1-s7",
+            name: "Wat Mangkon Kamalawat",
+            priority: "ОПЦИЯ",
+            time: "17:25–17:45",
+            walkFromPrev: "10–12 мин пешком",
+            desc: "Главный китайский храм Чайнатауна с красными фонарями и благовониями. Если уже закрыт — сразу на Yaowarat.",
+            verified: "Оценка: ~08:00–17:00/18:00, вход бесплатный.",
+            url: "https://www.google.com/maps/search/?api=1&query=Wat+Mangkon+Kamalawat"
+          },
+          {
+            id: "d1-s8",
+            name: "Yaowarat Road",
+            priority: "MUST",
+            time: "17:50–19:45",
+            walkFromPrev: "5 мин пешком",
+            desc: "Неоновый вечерний гастрокоридор. Пробовать: Nai Ek Roll Noodles (перечный суп со свининой), T&K Seafood, жареные устрицы, китайско-тайские десерты.",
+            verified: "Лучшее время — после наступления темноты (~18:00+).",
+            url: "https://www.google.com/maps/search/?api=1&query=Yaowarat+Road+Bangkok"
+          },
+          {
+            id: "d1-s9",
+            name: "Soi Nana: Teens of Thailand / Ba Hao",
+            priority: "ПО СИЛАМ",
+            isNew: true,
+            time: "20:00–21:00",
+            walkFromPrev: "10–12 мин пешком",
+            desc: "Переулок с камерными коктейльными барами в старых шопхаусах. Teens of Thailand (джин) или Ba Hao (новое — китайский гастробар).",
+            verified: "Проверено (Teens of Thailand): ежедневно ~18:00/19:00–01:00. Коктейли ~350–450 THB.",
+            url: "https://www.google.com/maps/search/?api=1&query=Teens+of+Thailand+Bangkok"
+          }
+        ]
+      },
+      {
+        id: "day-2",
+        num: 2,
+        date: "04.12 · Пятница",
+        title: "Старый город, храмы и закат у Wat Arun",
+        color: "#f57c00",
+        time: "08:30–19:30",
+        walk: "3,5–4,5 км + паром",
+        budget: "1 500–2 000 THB/чел",
+        moods: ["photo", "food"],
+        warning: "Не переносить на воскресенье 6 декабря (Grand Palace закрыт на репетицию кремации). Eagle Nest Bar сдвинут на 16:40 до заката (~17:50), цветочный рынок — после заката.",
+        transportIn: "Лодка Chao Phraya Express (оранжевый флаг, ~16 THB) от ICONSIAM (4 дек) или от Sathorn Pier (с 5 дек) до Tha Chang Pier (~20–25 мин).",
+        transportOut: "От Pak Khlong Talat — Grab 15 мин (~100–130 THB) или лодка обратно до Sathorn Pier.",
+        mapRoutes: [
+          {
+            label: "Маршрут 1/2: Grand Palace -> Tha Tien",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Grand+Palace+Bangkok&destination=Tha+Tien+Pier+Bangkok&waypoints=Wat+Pho+Bangkok&travelmode=walking"
+          },
+          {
+            label: "Маршрут 2/2: Tha Tien -> Eagle Nest -> Цветы",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Tha+Tien+Pier+Bangkok&destination=Pak+Khlong+Talat&waypoints=Museum+Siam%7CEagle+Nest+Bar+Bangkok&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d2-s1",
+            name: "Grand Palace & Wat Phra Kaew",
+            priority: "MUST",
+            time: "08:30–10:30",
+            walkFromPrev: "5 мин от Tha Chang Pier",
+            desc: "Королевский дворец и храм Изумрудного Будды. Лучше приходить к открытию до жары и автобусов.",
+            verified: "Проверено: билет 500 THB, открыто 08:30–16:30 (касса до 15:30). Строгий дресс-код (закрытые плечи и колени/щиколотки).",
+            url: "https://www.google.com/maps/search/?api=1&query=Grand+Palace+Bangkok"
+          },
+          {
+            id: "d2-s2",
+            name: "Wat Pho",
+            priority: "MUST",
+            time: "10:45–11:45",
+            walkFromPrev: "10–12 мин пешком",
+            desc: "46-метровый Лежащий Будда, тихие дворы с мозаичными ступами и историческая школа тайского массажа.",
+            verified: "Проверено: билет 300 THB (включает воду), открыто 08:00–19:30.",
+            url: "https://www.google.com/maps/search/?api=1&query=Wat+Pho+Bangkok"
+          },
+          {
+            id: "d2-s3",
+            name: "Обед в Tha Tien + паром к Wat Arun",
+            priority: "ОПЦИЯ",
+            time: "11:50–12:50",
+            walkFromPrev: "5 мин пешком",
+            desc: "Старые шопхаусы у реки: локальные лапшичные на Maha Rat Rd, Make Me Mango или Rongros с видом на реку.",
+            verified: "Проверено: паром Tha Tien -> Wat Arun стоит 5 THB, идёт 3 минуты.",
+            url: "https://www.google.com/maps/search/?api=1&query=Tha+Tien+Pier+Bangkok"
+          },
+          {
+            id: "d2-s4",
+            name: "Wat Arun",
+            priority: "MUST",
+            time: "13:00–14:00",
+            walkFromPrev: "Паром 3 мин",
+            desc: "Белый храм с цветным фарфоровым декором на западном берегу реки. После осмотра — паром обратно на Tha Tien.",
+            verified: "Проверено: билет 200 THB (только наличные), открыто 08:00–18:00.",
+            url: "https://www.google.com/maps/search/?api=1&query=Wat+Arun+Bangkok"
+          },
+          {
+            id: "d2-s5",
+            name: "Museum Siam",
+            priority: "ОПЦИЯ",
+            time: "14:30–16:15",
+            walkFromPrev: "7 мин от пирса Tha Tien",
+            desc: "Интерактивный музей тайской идентичности и быта с отличным кондиционером — идеально переждать дневную жару.",
+            verified: "Проверено: 100–200 THB, открыто вт–вс 10:00–18:00 (пн выходной).",
+            url: "https://www.google.com/maps/search/?api=1&query=Museum+Siam"
+          },
+          {
+            id: "d2-s6",
+            name: "Eagle Nest Bar (или The Deck)",
+            priority: "ОПЦИЯ",
+            time: "16:40–18:10",
+            walkFromPrev: "7 мин пешком",
+            desc: "Терраса на крыше Sala Arun прямо напротив подсвеченного на закате Wat Arun.",
+            verified: "Проверено: только живая очередь (walk-in), приходите до 17:00. Запасной вариант рядом — The Deck by Arun Residence.",
+            url: "https://www.google.com/maps/search/?api=1&query=Eagle+Nest+Bar+Bangkok"
+          },
+          {
+            id: "d2-s7",
+            name: "Pak Khlong Talat (Цветочный рынок)",
+            priority: "MUST",
+            time: "18:25–19:15",
+            walkFromPrev: "12 мин пешком",
+            desc: "Оптовый рынок орхидей, лотосов и гирлянд. После заката приезжают свежие поставки — прохладно и максимально атмосферно.",
+            verified: "Работает 24/7, вход бесплатный.",
+            url: "https://www.google.com/maps/search/?api=1&query=Pak+Khlong+Talat"
+          }
+        ]
+      },
+      {
+        id: "day-3",
+        num: 3,
+        date: "05.12 · Суббота",
+        holiday: "День отца (выходной)",
+        title: "Chatuchak, Or Tor Kor и винтаж Red Building",
+        color: "#d4a017",
+        time: "09:30–18:00",
+        walk: "3,5–5 км",
+        budget: "400–700 THB/чел (без покупок)",
+        moods: ["vintage", "food", "parks"],
+        warning: "5 декабря — день переезда (заезд после 15:00) и День отца в Таиланде. Лучше перенести этот маршрут на вс 6 декабря или на выходные 12–13 декабря, чтобы не спешить с чемоданами.",
+        transportIn: "От Soi Sathon 21: BTS Surasak -> Sala Daeng -> MRT Blue Line (Si Lom -> Kamphaeng Phet, выход прямо к Or Tor Kor). ~35–40 мин.",
+        transportOut: "MRT Kamphaeng Phet -> Si Lom -> BTS Sala Daeng -> Surasak.",
+        mapRoutes: [
+          {
+            label: "Весь маршрут: Or Tor Kor -> Rot Fai Park",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Or+Tor+Kor+Market&destination=Rot+Fai+Park+Bangkok&waypoints=Chatuchak+Weekend+Market%7CBang+Sue+Junction+Red+Building%7CQueen+Sirikit+Park&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d3-s1",
+            name: "Or Tor Kor Market",
+            priority: "MUST",
+            time: "09:30–10:30",
+            walkFromPrev: "1 мин от MRT Kamphaeng Phet",
+            desc: "Образцовый гастрономический рынок для местных: отборные экзотические фрукты, морепродукты, карри и тайские сладости.",
+            verified: "Оценка: ежедневно ~06:00–18:00.",
+            url: "https://www.google.com/maps/search/?api=1&query=Or+Tor+Kor+Market"
+          },
+          {
+            id: "d3-s2",
+            name: "Chatuchak Weekend Market",
+            priority: "MUST",
+            time: "10:35–13:15",
+            walkFromPrev: "5 мин через дорогу",
+            desc: "Огромный рынок выходного дня. Ваши зоны: секции 5–6 (винтаж и секонд), секции 2–4 (локальные дизайнеры), секция 7 (искусство).",
+            verified: "Комфорт: обходите сектор животных (секции 11, 13, 15).",
+            url: "https://www.google.com/maps/search/?api=1&query=Chatuchak+Weekend+Market"
+          },
+          {
+            id: "d3-s3",
+            name: "Bang Sue Junction (Red Building)",
+            priority: "MUST",
+            time: "13:30–16:00",
+            walkFromPrev: "5–7 мин пешком",
+            desc: "6 этажей с кондиционером: этажи 3–5 — винтажная одежда, футболки, деним, куртки; этажи 1–2 — антиквариат, мебель, коллекционка; 6-й — фудкорт.",
+            verified: "Проверено: пт–вс 10:00–22:00 (винтажные лавки массово открываются к 11:00).",
+            url: "https://www.google.com/maps/search/?api=1&query=Bang+Sue+Junction+Red+Building"
+          },
+          {
+            id: "d3-s4",
+            name: "Queen Sirikit Park",
+            priority: "ОПЦИЯ",
+            time: "16:15–17:00",
+            walkFromPrev: "12–15 мин пешком",
+            desc: "Ухоженный ландшафтный парк с цветами и прудами — передохнуть после рынков.",
+            verified: "Комфорт: держитесь широких основных дорожек.",
+            url: "https://www.google.com/maps/search/?api=1&query=Queen+Sirikit+Park+Bangkok"
+          },
+          {
+            id: "d3-s5",
+            name: "Rot Fai Park",
+            priority: "ПО СИЛАМ",
+            time: "17:10–17:45",
+            walkFromPrev: "10 мин пешком",
+            desc: "Большой открытый парк с газонами и велодорожкой. Идти, только если остались силы.",
+            verified: "Комфорт: только открытые дорожки.",
+            url: "https://www.google.com/maps/search/?api=1&query=Rot+Fai+Park+Bangkok"
+          }
+        ]
+      },
+      {
+        id: "day-4",
+        num: 4,
+        date: "06.12 · Воскресенье",
+        title: "Thonburi: плавучий рынок, каналы и Talat Phlu",
+        color: "#8d6e63",
+        time: "09:00–17:30",
+        walk: "2,5–3,5 км + Grab",
+        budget: "500–900 THB/чел",
+        moods: ["food", "photo", "art"],
+        warning: "Khlong Lat Mayom работает только по выходным и праздникам. Дикие лодочные туры по каналам исключены — гуляем только по открытым рядам и настилам.",
+        transportIn: "Grab прямо от Soi Sathon 21 до Khlong Lat Mayom (~25–30 мин, ~180–250 THB).",
+        transportOut: "BTS Talat Phlu -> 3 остановки напрямую до Saphan Taksin (без пересадок!) или Grab ~15 мин.",
+        mapRoutes: [
+          {
+            label: "Grab 1: Soi Sathon 21 -> Khlong Lat Mayom",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Soi+Sathon+21+Bangkok&destination=Khlong+Lat+Mayom+Floating+Market&travelmode=driving"
+          },
+          {
+            label: "Grab 2: Рынок -> Artist's House",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Khlong+Lat+Mayom+Floating+Market&destination=Artists+House+Bangkok&travelmode=driving"
+          },
+          {
+            label: "Пешком: Wat Paknam -> Talat Phlu",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Wat+Paknam+Phasi+Charoen&destination=Talat+Phlu+Market+Bangkok&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d4-s1",
+            name: "Khlong Lat Mayom Floating Market",
+            priority: "MUST",
+            time: "09:30–12:15",
+            walkFromPrev: "Grab 25–35 мин",
+            desc: "Живой нетуристический гастрорынок вдоль канала: рыба в соляной корке, лодочная лапша, морепродукты на гриле, кокосовые блинчики.",
+            verified: "Проверено: сб, вс и праздники ~08:00–17:00 (лучшее время 10:00–14:00), вход бесплатный.",
+            url: "https://www.google.com/maps/search/?api=1&query=Khlong+Lat+Mayom+Floating+Market"
+          },
+          {
+            id: "d4-s2",
+            name: "Artist's House (Baan Silapin) & Khlong Bang Luang",
+            priority: "MUST",
+            time: "12:45–14:15",
+            walkFromPrev: "Grab 20–25 мин",
+            desc: "Деревянный дом художников на благоустроенной набережной канала: кофе, локальное искусство, мастер-классы.",
+            verified: "Комфорт: гуляйте только по широким деревянным настилам с кафе и лавками.",
+            url: "https://www.google.com/maps/search/?api=1&query=Artists+House+Bangkok"
+          },
+          {
+            id: "d4-s3",
+            name: "Wat Paknam Phasi Charoen",
+            priority: "MUST",
+            time: "14:40–15:45",
+            walkFromPrev: "Grab 5–7 мин (лучше, чем узкие переулки)",
+            desc: "69-метровый золотой сидящий Будда и 5-й этаж ступы со стеклянной изумрудной пагодой и «космическим» потолком.",
+            verified: "Оценка: ежедневно ~08:00–18:00, вход бесплатный.",
+            url: "https://www.google.com/maps/search/?api=1&query=Wat+Paknam+Phasi+Charoen"
+          },
+          {
+            id: "d4-s4",
+            name: "Talat Phlu Food Market",
+            priority: "ОПЦИЯ",
+            isNew: true,
+            time: "16:00–17:15",
+            walkFromPrev: "12–15 мин пешком или Grab 4 мин",
+            desc: "Культовый локальный гастроквартал прямо по пути домой: хрустящие блинчики Kui Chai, лапша, десерты.",
+            verified: "Живее всего ближе к вечеру, рядом станция BTS Talat Phlu.",
+            url: "https://www.google.com/maps/search/?api=1&query=Talat+Phlu+Market+Bangkok"
+          }
+        ]
+      },
+      {
+        id: "day-5",
+        num: 5,
+        date: "07.12 · Понедельник",
+        holiday: "Перенесённый выходной",
+        title: "One Bangkok, вараны в Lumphini и закат на Benjakitti",
+        color: "#2e9e50",
+        time: "14:00–19:30",
+        walk: "4–5,5 км",
+        budget: "400–800 THB/чел",
+        moods: ["parks", "photo", "chill"],
+        warning: "Бассейн убран по запросу — получился спокойный дневной маршрут без спешки, подогнанный точно под закат на озере Benjakitti (~17:50).",
+        transportIn: "От Soi Sathon 21: BTS Surasak -> Sala Daeng (2 остановки, ~5 мин!) + 10 мин пешком или 1 остановка MRT до Lumphini.",
+        transportOut: "От Asok: MRT Sukhumvit -> Si Lom -> BTS Sala Daeng -> Surasak (~20 мин) или Grab.",
+        mapRoutes: [
+          {
+            label: "Весь маршрут: One Bangkok -> Terminal 21",
+            url: "https://www.google.com/maps/dir/?api=1&origin=One+Bangkok&destination=Terminal+21+Asok&waypoints=Lumphini+Park+Bangkok%7CGreen+Bridge+Bangkok%7CBenjakitti+Forest+Park%7CBenjakitti+Park+Lake&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d5-s1",
+            name: "One Bangkok",
+            priority: "ОПЦИЯ",
+            isNew: true,
+            time: "14:00–15:15",
+            walkFromPrev: "Прямо у MRT Lumphini",
+            desc: "Новый масштабный архитектурный квартал прямо через дорогу от Lumphini: современный дизайн, арт-объекты, кофе и обед в прохладе перед прогулкой.",
+            verified: "Удобная точка старта до того, как спадёт полуденная жара.",
+            url: "https://www.google.com/maps/search/?api=1&query=One+Bangkok"
+          },
+          {
+            id: "d5-s2",
+            name: "Lumphini Park (вараны)",
+            priority: "MUST",
+            time: "15:20–16:15",
+            walkFromPrev: "3–5 мин через переход",
+            desc: "Главный городской парк с пальмами, озёрами и свободно гуляющими варанами.",
+            verified: "Комфорт: широкие асфальтовые дорожки вокруг главного озера, не заходить в кусты, наблюдать за варанами с дистанции.",
+            url: "https://www.google.com/maps/search/?api=1&query=Lumphini+Park+Bangkok"
+          },
+          {
+            id: "d5-s3",
+            name: "Green Bridge (Green Mile)",
+            priority: "ОПЦИЯ",
+            time: "16:15–16:45",
+            walkFromPrev: "Вход с северо-восточного угла Lumphini",
+            desc: "Приподнятый пешеходный мост длиной ~1,3 км над жилыми кварталами, соединяющий два главных парка города.",
+            verified: "Полностью мощёный открытый переход (~25–30 мин неспешно).",
+            url: "https://www.google.com/maps/search/?api=1&query=Green+Bridge+Lumphini+Benjakitti+Bangkok"
+          },
+          {
+            id: "d5-s4",
+            name: "Benjakitti Forest Park & Lake",
+            priority: "MUST",
+            time: "16:45–18:05",
+            walkFromPrev: "5 мин от конца моста",
+            desc: "Надземные металлические скайвоки над водоёмами и большое озеро с зеркальными отражениями небоскрёбов на закате (~17:50).",
+            verified: "Комфорт: идите по верхним металлическим мостам и широкой набережной озера.",
+            url: "https://www.google.com/maps/search/?api=1&query=Benjakitti+Park+Lake"
+          },
+          {
+            id: "d5-s5",
+            name: "Ужин в Asok: Terminal 21 (Pier 21) / Kub Kao Kub Pla",
+            priority: "ОПЦИЯ",
+            isNew: true,
+            time: "18:20–19:30",
+            walkFromPrev: "12–15 мин от озера",
+            desc: "Pier 21 (5-й этаж Terminal 21) — лучший бюджетный фудкорт города (40–70 THB за блюдо). Если хочется ресторан с тайской кухней — Kub Kao Kub Pla.",
+            verified: "Открыто ежедневно до 22:00.",
+            url: "https://www.google.com/maps/search/?api=1&query=Terminal+21+Asok"
+          }
+        ]
+      },
+      {
+        id: "day-6",
+        num: 6,
+        date: "08.12 · Вторник",
+        title: "Khlong San и португальский квартал Kudeejeen",
+        color: "#009688",
+        time: "11:00–17:30",
+        walk: "3,5–4,5 км",
+        budget: "300–600 THB/чел",
+        moods: ["near", "food", "photo", "chill"],
+        warning: "Не переносить на понедельник — Baan Kudichin Museum и пекарня Thanusingha закрыты по понедельникам.",
+        transportIn: "От Soi Sathon 21: пешком до Sathorn Pier -> паром 5 мин до ICONSIAM (8 THB).",
+        transportOut: "От Wat Kalayanamit — Grab ~15 мин до Soi Sathon 21 или паром обратно через реку.",
+        mapRoutes: [
+          {
+            label: "Маршрут 1/2: ICONSIAM -> Wat Prayoon",
+            url: "https://www.google.com/maps/dir/?api=1&origin=ICONSIAM&destination=Wat+Prayurawongsawat&waypoints=Tha+Din+Daeng+Market+Bangkok&travelmode=walking"
+          },
+          {
+            label: "Маршрут 2/2: Wat Prayoon -> Wat Kalayanamit",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Wat+Prayurawongsawat&destination=Wat+Kalayanamit&waypoints=Santa+Cruz+Church+Bangkok%7CBaan+Kudichin+Museum%7CThanusingha+Bakery+House&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d6-s1",
+            name: "ICONSIAM / SookSiam",
+            priority: "MUST",
+            time: "11:00–12:15",
+            walkFromPrev: "Старт рядом с домом",
+            desc: "Крытый гастрономический «город-рынок» на 1-м этаже ICONSIAM с региональной кухней всех частей Таиланда.",
+            verified: "Открыто ежедневно 10:00–22:00.",
+            url: "https://www.google.com/maps/search/?api=1&query=ICONSIAM+SookSiam"
+          },
+          {
+            id: "d6-s2",
+            name: "Tha Din Daeng",
+            priority: "ПО СИЛАМ",
+            isNew: true,
+            time: "12:30–12:50",
+            walkFromPrev: "15 мин пешком",
+            desc: "Живая локальная улица у причала, известная лучшим на районе свиным сате (Moo Satay). Можно пропустить, если жарко.",
+            verified: "Локальная улица без туристов.",
+            url: "https://www.google.com/maps/search/?api=1&query=Tha+Din+Daeng+Market+Bangkok"
+          },
+          {
+            id: "d6-s3",
+            name: "Wat Prayoon (Wat Prayurawongsawat)",
+            priority: "MUST",
+            time: "13:10–13:50",
+            walkFromPrev: "12–15 мин пешком",
+            desc: "Огромная белоснежная ступа (можно зайти внутрь) и тихий двор с прудом с черепахами.",
+            verified: "Комфорт: гулять по открытой площади, к заросшим камням у пруда не подходить.",
+            url: "https://www.google.com/maps/search/?api=1&query=Wat+Prayurawongsawat"
+          },
+          {
+            id: "d6-s4",
+            name: "Santa Cruz Church",
+            priority: "ОПЦИЯ",
+            time: "14:00–14:20",
+            walkFromPrev: "6 мин пешком",
+            desc: "Персиково-белая католическая церковь XVIII века с куполом — центр исторического португальского квартала.",
+            verified: "Свободный осмотр.",
+            url: "https://www.google.com/maps/search/?api=1&query=Santa+Cruz+Church+Bangkok"
+          },
+          {
+            id: "d6-s5",
+            name: "Baan Kudichin Museum + Thanusingha Bakery",
+            priority: "MUST",
+            isNew: true,
+            time: "14:25–15:45",
+            walkFromPrev: "3–5 мин по переулкам",
+            desc: "Семейный музей португальской общины с кафе и старейшая пекарня квартала (новое), где пекут традиционный кекс Khanom Farang Kudeejeen.",
+            verified: "Проверено: оба места открыты вт–вс 09:30–17:30 (пн выходной).",
+            url: "https://www.google.com/maps/search/?api=1&query=Baan+Kudichin+Museum"
+          },
+          {
+            id: "d6-s6",
+            name: "Wat Kalayanamit",
+            priority: "ОПЦИЯ",
+            time: "16:00–16:45",
+            walkFromPrev: "8–10 мин по набережной",
+            desc: "Монументальный китайско-тайский храм прямо на берегу реки с гигантским сидящим Буддой и огромным колоколом.",
+            verified: "Оценка: ~08:00–17:00, вход бесплатный.",
+            url: "https://www.google.com/maps/search/?api=1&query=Wat+Kalayanamit"
+          }
+        ]
+      },
+      {
+        id: "day-7",
+        num: 7,
+        date: "09.12 · Среда",
+        title: "Bang Rak, TCDC и закат на Mahanakhon",
+        color: "#2196f3",
+        time: "11:15–19:00",
+        walk: "3–4 км",
+        budget: "400–700 / 1 600–2 000 THB",
+        moods: ["photo", "art", "food", "near"],
+        warning: "Не переносить на понедельник (TCDC закрыт). Старт сдвинут на 11:15, чтобы успеть в Jok Prince до перерыва в 13:00. Warehouse 30 перенесён в Маршрут 1.",
+        transportIn: "Прямо от дома! 5–7 мин пешком от Soi Sathon 21 до BTS Saphan Taksin / Prachak Roasted Duck.",
+        transportOut: "От Mahanakhon: 1 остановка BTS (Chong Nonsi -> Surasak) или 15 мин пешком до дома.",
+        mapRoutes: [
+          {
+            label: "Весь маршрут: Saphan Taksin -> Mahanakhon",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Saphan+Taksin+BTS&destination=King+Power+Mahanakhon&waypoints=Prachak+Roasted+Duck%7CAssumption+Cathedral+Bangkok%7CTCDC+Bangkok%7CSri+Maha+Mariamman+Temple+Bangkok&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d7-s1",
+            name: "Jok Prince или Prachak Roasted Duck",
+            priority: "ОПЦИЯ",
+            time: "11:20–12:15",
+            walkFromPrev: "5–7 мин от пирса Sathorn",
+            desc: "Две классики Bang Rak: рисовая каша со свининой (Jok Prince) или жареная утка с лапшой в 100-летнем кафе (Prachak).",
+            verified: "Проверено: Jok Prince 06:00–13:00 и 15:00–24:00 (быстро кончается); Prachak 08:30–20:30 без перерыва.",
+            url: "https://www.google.com/maps/search/?api=1&query=Prachak+Roasted+Duck"
+          },
+          {
+            id: "d7-s2",
+            name: "Assumption Cathedral",
+            priority: "ОПЦИЯ",
+            time: "12:30–13:00",
+            walkFromPrev: "10 мин пешком",
+            desc: "Главный католический собор Таиланда в неоренессансном стиле с красивым интерьером.",
+            verified: "Обычно открыт днём, если нет службы.",
+            url: "https://www.google.com/maps/search/?api=1&query=Assumption+Cathedral+Bangkok"
+          },
+          {
+            id: "d7-s3",
+            name: "General Post Office & TCDC",
+            priority: "MUST",
+            time: "13:10–14:30",
+            walkFromPrev: "7 мин пешком",
+            desc: "Монументальное ар-деко здание Главпочтамта, внутри — центр дизайна TCDC, выставки, библиотека материалов и терраса.",
+            verified: "Проверено: вт–вс 10:30–19:00 (пн выходной). Выставки бесплатны; библиотека — дневной пропуск ~100 THB (нужен паспорт).",
+            url: "https://www.google.com/maps/search/?api=1&query=TCDC+Bangkok"
+          },
+          {
+            id: "d7-s4",
+            name: "Sri Maha Mariamman Temple",
+            priority: "MUST",
+            time: "14:50–15:20",
+            walkFromPrev: "15–18 мин пешком",
+            desc: "Яркий южноиндийский индуистский храм с сотнями цветных скульптур посреди делового Silom.",
+            verified: "Внутри нельзя снимать; вход бесплатный.",
+            url: "https://www.google.com/maps/search/?api=1&query=Sri+Maha+Mariamman+Temple+Bangkok"
+          },
+          {
+            id: "d7-s5",
+            name: "Кофе-пауза перед закатом: Sarnies / Silom",
+            priority: "ПО СИЛАМ",
+            isNew: true,
+            time: "15:30–16:25",
+            walkFromPrev: "5–10 мин пешком",
+            desc: "Короткий перерыв в прохладе (например, спешелти-кофейня в районе Silom / Chong Nonsi), чтобы выйти к Mahanakhon ровно под закат.",
+            verified: "Удобно скоротать час до лифта на SkyWalk.",
+            url: "https://www.google.com/maps/search/?api=1&query=Sarnies+Bangkok"
+          },
+          {
+            id: "d7-s6",
+            name: "King Power Mahanakhon SkyWalk",
+            priority: "MUST",
+            time: "16:45–18:30",
+            walkFromPrev: "10–12 мин пешком",
+            desc: "Смотровая на высоте 314 м со стеклянным полом и обзором на 360 градусов. Приходите за час до заката (~17:50) из-за очереди на лифт.",
+            verified: "Проверено: на кассе 1 000 THB (до 15:30) / 1 200 THB (с 15:30). Онлайн (Klook/Trip) бывает выгоднее.",
+            url: "https://www.google.com/maps/search/?api=1&query=King+Power+Mahanakhon"
+          }
+        ]
+      },
+      {
+        id: "day-8",
+        num: 8,
+        date: "10.12 · Четверг",
+        holiday: "День Конституции",
+        title: "Siam: искусство, дизайн и гастроулица Banthat Thong",
+        color: "#5c6bc0",
+        time: "12:00–20:30",
+        walk: "3–4 км",
+        budget: "600–1 000 THB/чел",
+        moods: ["art", "food", "vintage"],
+        warning: "10 декабря — выходной в Таиланде. В Jeh O Chula очередь может быть 1,5+ часа — используйте Elvis Suki или берите талончик в Nueng Nom Nua заранее.",
+        transportIn: "От Soi Sathon 21: BTS Surasak -> National Stadium (прямая ветка, ~12 мин, без пересадок).",
+        transportOut: "Grab от Banthat Thong (~12–15 мин, ~90–130 THB) или пешком до BTS National Stadium -> Surasak.",
+        mapRoutes: [
+          {
+            label: "Весь маршрут: Jim Thompson -> Banthat Thong",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Jim+Thompson+House&destination=Banthat+Thong+Road&waypoints=Bangkok+Art+and+Culture+Centre%7CLido+Connect+Bangkok&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d8-s1",
+            name: "Jim Thompson House Museum",
+            priority: "ОПЦИЯ",
+            time: "12:00–13:15",
+            walkFromPrev: "5 мин от BTS National Stadium",
+            desc: "Комплекс из шести традиционных тиковых тайских домов и коллекция азиатского искусства.",
+            verified: "Проверено: 250 THB (включает экскурсию и Art Center), ежедневно 10:00–17:00. Комфорт: в саду по мощёным дорожкам.",
+            url: "https://www.google.com/maps/search/?api=1&query=Jim+Thompson+House"
+          },
+          {
+            id: "d8-s2",
+            name: "Bangkok Art and Culture Centre (BACC)",
+            priority: "MUST",
+            time: "13:30–15:00",
+            walkFromPrev: "8–10 мин пешком",
+            desc: "Главный центр современного искусства и фотографии со спиральным атриумом, выставками и дизайнерскими лавками.",
+            verified: "Проверено: вт–вс 10:00–20:00 (пн выходной), большинство выставок бесплатные.",
+            url: "https://www.google.com/maps/search/?api=1&query=Bangkok+Art+and+Culture+Centre"
+          },
+          {
+            id: "d8-s3",
+            name: "Siam Square + Lido Connect",
+            priority: "MUST",
+            isNew: true,
+            time: "15:10–17:30",
+            walkFromPrev: "5–8 мин по Skywalk",
+            desc: "Локальные тайские бренды, стритвир и независимый дизайн. Обязательно зайти в Lido Connect (новое — бывший кинотеатр с винилом и шоурумами).",
+            verified: "Открыто ежедневно ~11:00–21:00.",
+            url: "https://www.google.com/maps/search/?api=1&query=Lido+Connect+Bangkok"
+          },
+          {
+            id: "d8-s4",
+            name: "Banthat Thong Road",
+            priority: "MUST",
+            isNew: true,
+            time: "18:00–20:30",
+            walkFromPrev: "20 мин пешком или 5 мин Grab",
+            desc: "Главная современная гастроулица города: Nueng Nom Nua (тосты с панданом), Elvis Suki (новое — Michelin Bib Gourmand без безумных очередей), Jeh O Chula (если есть бронь).",
+            verified: "Пик жизни — с 18:00 до 23:00.",
+            url: "https://www.google.com/maps/search/?api=1&query=Banthat+Thong+Road"
+          }
+        ]
+      },
+      {
+        id: "day-9",
+        num: 9,
+        date: "11.12 · Пятница",
+        title: "Train Night Market Srinakarin (Винтаж и ретро)",
+        color: "#ab47bc",
+        time: "16:30–22:30",
+        walk: "2,5–4 км внутри рынка",
+        budget: "450–850 THB/чел (без покупок)",
+        moods: ["vintage", "food", "photo"],
+        warning: "Открыт только чт–вс 17:00–01:00. В пятницу в 16:00–19:00 на дорогах пробки — лучше доехать на BTS/MRT, а обратно уже спокойно на Grab.",
+        transportIn: "От BTS Surasak/Saphan Taksin -> BTS до On Nut / Udom Suk + Grab 15–20 мин, либо до станции MRT Yellow Line «Suan Luang Rama IX» (5 мин пешком до входа).",
+        transportOut: "После 21:30 пробок нет — Grab прямо до Soi Sathon 21 (~25–35 мин, ~220–320 THB).",
+        mapRoutes: [
+          {
+            label: "Общественный транспорт от Saphan Taksin",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Saphan+Taksin+BTS&destination=Train+Night+Market+Srinakarin&travelmode=transit"
+          }
+        ],
+        stops: [
+          {
+            id: "d9-s1",
+            name: "Зона винтажа и секонд-хенда (Market Zone)",
+            priority: "MUST",
+            time: "17:30–18:45",
+            walkFromPrev: "Вход за ТЦ Seacon Square",
+            desc: "Сотни палаток с винтажными футболками, джинсами, куртками, очками, сумками и обувью.",
+            verified: "Проверено: рынок работает чт–вс, 17:00–01:00.",
+            url: "https://www.google.com/maps/search/?api=1&query=Train+Night+Market+Srinakarin"
+          },
+          {
+            id: "d9-s2",
+            name: "Зона складов и ретро (Warehouse Zone)",
+            priority: "MUST",
+            time: "18:45–19:45",
+            walkFromPrev: "В глубине рынка",
+            desc: "Ретроавтомобили, гаражи, винтажная мебель, неоновые вывески, пластинки и антиквариат — лучший свет уже в сумерках.",
+            verified: "Отличная локация для фото.",
+            url: "https://www.google.com/maps/search/?api=1&query=Train+Night+Market+Srinakarin"
+          },
+          {
+            id: "d9-s3",
+            name: "Гастрозона и вечерние бары",
+            priority: "MUST",
+            time: "19:45–21:30",
+            walkFromPrev: "Центральные ряды",
+            desc: "Пробовать: Leng Saap (острые свиные рёбра), кальмары на гриле, шашлычки, кокосовое мороженое. Живая музыка и бары.",
+            verified: "Необязательная экзотика вроде насекомых из списка убрана.",
+            url: "https://www.google.com/maps/search/?api=1&query=Train+Night+Market+Srinakarin"
+          }
+        ]
+      },
+      {
+        id: "day-10",
+        num: 10,
+        date: "12.12 · Суббота",
+        title: "Banglamphu, Phra Arthit и старый вечерний Бангкок",
+        color: "#ec407a",
+        time: "13:30–21:30",
+        walk: "3–4 км",
+        budget: "400–800 THB/чел",
+        moods: ["photo", "food", "chill"],
+        warning: "Маршрут перестроен от пирса Phra Arthit, чтобы красиво приплыть по реке без лишней петли. Заросшие участки канала Khlong Banglamphu исключены.",
+        transportIn: "Лодка Chao Phraya Express (оранжевый флаг, ~16 THB) прямо от Sathorn Pier до Phra Arthit Pier (N13), ~30 мин.",
+        transportOut: "Grab от Rambuttri / Samsen Rd до Soi Sathon 21 (~20 мин, ~130–180 THB).",
+        mapRoutes: [
+          {
+            label: "Весь маршрут: Phra Sumen -> Rambuttri -> Blues Bar",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Phra+Sumen+Fort&destination=Adhere+the+13th+Blues+Bar&waypoints=Khun+Dang+Guay+Jub+Yuan%7CThe+StandardX+Bangkok%7CWat+Bowonniwet+Vihara%7CSoi+Rambuttri&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d10-s1",
+            name: "Phra Sumen Fort & Santichaiprakan Park",
+            priority: "ОПЦИЯ",
+            time: "13:45–14:10",
+            walkFromPrev: "2 мин от Phra Arthit Pier",
+            desc: "Белая историческая крепость XVIII века и аккуратный сквер на берегу реки с видом на вантовый мост Rama VIII.",
+            verified: "Свободный вход.",
+            url: "https://www.google.com/maps/search/?api=1&query=Phra+Sumen+Fort"
+          },
+          {
+            id: "d10-s2",
+            name: "Phra Arthit Road + обед",
+            priority: "ОПЦИЯ",
+            isNew: true,
+            time: "14:15–15:30",
+            walkFromPrev: "3–5 мин пешком",
+            desc: "Старая улица с шопхаусами и кафе. Поесть: Khun Dang Guay Jub Yuan (новое — культовый вьетнамско-тайский суп с густой лапшой) или Karim Roti Mataba.",
+            verified: "Оба места прямо на Phra Arthit Road.",
+            url: "https://www.google.com/maps/search/?api=1&query=Khun+Dang+Guay+Jub+Yuan"
+          },
+          {
+            id: "d10-s3",
+            name: "The StandardX Bangkok (кофе / арт)",
+            priority: "ПО СИЛАМ",
+            time: "15:35–16:30",
+            walkFromPrev: "3 мин пешком",
+            desc: "Дизайнерский бутик-отель с арт-пространством и кофейней/рестораном Bang у реки.",
+            verified: "Удобно для кофе-паузы в прохладе.",
+            url: "https://www.google.com/maps/search/?api=1&query=The+StandardX+Bangkok"
+          },
+          {
+            id: "d10-s4",
+            name: "Wat Bowonniwet Vihara",
+            priority: "ОПЦИЯ",
+            time: "16:45–17:20",
+            walkFromPrev: "10–12 мин по открытым улицам",
+            desc: "Спокойный королевский буддийский храм с золотой ступой и минимумом туристов.",
+            verified: "Оценка: ~08:00–17:30, вход бесплатный.",
+            url: "https://www.google.com/maps/search/?api=1&query=Wat+Bowonniwet+Vihara"
+          },
+          {
+            id: "d10-s5",
+            name: "Soi Rambuttri (+ Khao San Road по желанию)",
+            priority: "MUST",
+            time: "17:45–20:15",
+            walkFromPrev: "7 мин пешком",
+            desc: "Уютная вечерняя улица в гирляндах, с уличной едой и кафе. На Khao San в 5 минутах можно зайти на 10 минут ради контраста.",
+            verified: "Rambuttri обычно нравится заметно больше, чем шумная Khao San.",
+            url: "https://www.google.com/maps/search/?api=1&query=Soi+Rambuttri"
+          },
+          {
+            id: "d10-s6",
+            name: "Adhere the 13th Blues Bar",
+            priority: "ПО СИЛАМ",
+            isNew: true,
+            time: "20:20–21:30",
+            walkFromPrev: "5 мин от Rambuttri",
+            desc: "Крошечный культовый бар с живым блюзом каждый вечер на Samsen Road — отличное завершение вечера.",
+            verified: "Места внутри немного, лучше заглянуть около 20:00–20:30.",
+            url: "https://www.google.com/maps/search/?api=1&query=Adhere+the+13th+Blues+Bar"
+          }
+        ]
+      },
+      {
+        id: "day-11",
+        num: 11,
+        date: "14.12 · Понедельник",
+        title: "Ari — локальные кафе, архитектура и кухня Isan",
+        color: "#78909c",
+        time: "12:00–18:30",
+        walk: "2,5–3,5 км",
+        budget: "500–900 THB/чел",
+        moods: ["chill", "food", "art"],
+        warning: "Идеальный маршрут на понедельник, когда музеи Бангкока закрыты. Вместо заглушек добавлены конкретные сильные точки: Ong Tong Khaosoi и Nana Coffee Roasters.",
+        transportIn: "От Soi Sathon 21: BTS Surasak -> Siam -> BTS Sukhumvit до Ari (~25–30 мин).",
+        transportOut: "Обратно на BTS от Ari -> Siam -> Surasak.",
+        mapRoutes: [
+          {
+            label: "Весь маршрут: BTS Ari -> Lay Lao",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Ari+BTS+Station&destination=Lay+Lao+Ari&waypoints=Ong+Tong+Khaosoi+Ari%7CGUMPs+Ari+Bangkok%7CNana+Coffee+Roasters+Ari&travelmode=walking"
+          }
+        ],
+        stops: [
+          {
+            id: "d11-s1",
+            name: "Ong Tong Khaosoi (Ari)",
+            priority: "MUST",
+            isNew: true,
+            time: "12:15–13:00",
+            walkFromPrev: "3 мин от BTS Ari",
+            desc: "Michelin Bib Gourmand с отличным северным карри-супом Khao Soi (хрустящая и мягкая лапша в насыщенном карри).",
+            verified: "Открыто ежедневно.",
+            url: "https://www.google.com/maps/search/?api=1&query=Ong+Tong+Khaosoi+Ari"
+          },
+          {
+            id: "d11-s2",
+            name: "Soi Ari 1 -> Soi Ari 2 -> Soi Ari 3",
+            priority: "ОПЦИЯ",
+            time: "13:10–14:15",
+            walkFromPrev: "Соседние тихие переулки",
+            desc: "Спокойные жилые улочки с модернистской архитектурой, маленькими шоурумами и нетуристическим ритмом.",
+            verified: "Свободная прогулка.",
+            url: "https://www.google.com/maps/search/?api=1&query=Soi+Ari+2+Bangkok"
+          },
+          {
+            id: "d11-s3",
+            name: "GUMP's Ari",
+            priority: "ПО СИЛАМ",
+            time: "14:20–14:45",
+            walkFromPrev: "5–7 мин пешком",
+            desc: "Компактное пастельное арт-пространство с десертами и фотобудками (хватит 15–20 минут).",
+            verified: "Удобная короткая остановка по пути.",
+            url: "https://www.google.com/maps/search/?api=1&query=GUMPs+Ari+Bangkok"
+          },
+          {
+            id: "d11-s4",
+            name: "Nana Coffee Roasters Ari",
+            priority: "MUST",
+            isNew: true,
+            time: "15:00–16:15",
+            walkFromPrev: "8–10 мин пешком",
+            desc: "Один из лучших спешелти-кофе в Бангкоке в красивом минималистичном доме (удобнее сидеть внутри в прохладе или на мощёной террасе).",
+            verified: "Открыто ежедневно.",
+            url: "https://www.google.com/maps/search/?api=1&query=Nana+Coffee+Roasters+Ari"
+          },
+          {
+            id: "d11-s5",
+            name: "Lay Lao (Ari)",
+            priority: "MUST",
+            time: "16:45–18:00",
+            walkFromPrev: "10–12 мин обратно к Phahon Yothin 7",
+            desc: "Кухня северо-востока Таиланда (Isan), Michelin Bib Gourmand: сомтам, жареная свиная шея, кальмары на гриле, клейкий рис.",
+            verified: "Проверено: открыто ежедневно 10:30–22:00.",
+            url: "https://www.google.com/maps/search/?api=1&query=Lay+Lao+Ari"
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "bangkok_2026_rikka_lena_v2";
+    let state = loadState();
+    let currentMood = "all";
+    let currentQuery = "";
+    let openDays = new Set(["day-1"]);
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { done: {} };
+      } catch {
+        return { done: {} };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function updateGlobalProgress() {
+      let total = 0;
+      let done = 0;
+      ROUTES.forEach(r => {
+        r.stops.forEach(s => {
+          total++;
+          if (state.done[s.id]) done++;
+        });
+      });
+      document.getElementById("globalProgress").textContent = `${done} / ${total} мест`;
+    }
+
+    function matchesFilter(route) {
+      if (currentMood !== "all" && !route.moods.includes(currentMood)) return false;
+      if (!currentQuery.trim()) return true;
+      const q = currentQuery.trim().toLowerCase();
+      const hay = [
+        route.title,
+        route.date,
+        route.warning || "",
+        ...route.stops.map(s => `${s.name} ${s.desc} ${s.verified || ""}`)
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+
+    function copyDayLinks(route) {
+      const lines = [
+        `${route.date} — ${route.title}`,
+        ...route.mapRoutes.map(m => `${m.label}: ${m.url}`)
+      ];
+      const text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Ссылки дня скопированы"));
+      } else {
+        prompt("Скопируй ссылки:", text);
+      }
+    }
+
+    function render() {
+      const list = document.getElementById("dayList");
+      const empty = document.getElementById("emptyState");
+      list.innerHTML = "";
+
+      const filtered = ROUTES.filter(matchesFilter);
+      if (!filtered.length) {
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      filtered.forEach(route => {
+        const isOpen = openDays.has(route.id) || currentQuery.trim().length > 0;
+        const doneCount = route.stops.filter(s => state.done[s.id]).length;
+        const totalCount = route.stops.length;
+
+        const card = document.createElement("article");
+        card.className = `day-card${isOpen ? " open" : ""}`;
+        card.dataset.id = route.id;
+
+        card.innerHTML = `
+          <div class="day-accent" style="background:${route.color}"></div>
+          <button class="day-header" type="button">
+            <div class="day-meta-row">
+              <span class="day-date">Маршрут ${route.num} · ${route.date}</span>
+              <div class="day-badges">
+                ${route.holiday ? `<span class="badge badge-warn">${route.holiday}</span>` : ""}
+                <span class="badge ${doneCount === totalCount ? "badge-ok" : ""}">${doneCount}/${totalCount}</span>
+              </div>
+            </div>
+            <div class="day-title-row">
+              <div class="day-title">${route.title}</div>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="day-stats">
+              <span>${route.time}</span>
+              <span>Пешком: ${route.walk}</span>
+              <span>${route.budget}</span>
+            </div>
+          </button>
+
+          <div class="day-body">
+            <div class="info-grid">
+              ${route.warning ? `<div class="info-box alert"><strong>Важно:</strong> ${route.warning}</div>` : ""}
+              <div class="info-box">
+                <div><strong>Туда:</strong> ${route.transportIn}</div>
+                <div style="margin-top:4px;"><strong>Обратно:</strong> ${route.transportOut}</div>
+              </div>
+            </div>
+
+            <div class="map-actions">
+              ${route.mapRoutes.map(m => `
+                <a class="btn btn-primary" href="${m.url}" target="_blank" rel="noopener">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                  ${m.label}
+                </a>
+              `).join("")}
+              <button class="btn copy-btn" type="button">Скопировать ссылки</button>
+            </div>
+
+            <div class="stops-list">
+              ${route.stops.map(stop => {
+                const isDone = !!state.done[stop.id];
+                const prioClass = stop.priority === "MUST" ? "badge-must" : "";
+                return `
+                  <div class="stop-item${isDone ? " done" : ""}" data-stop="${stop.id}">
+                    <button class="check-btn" type="button" aria-label="Отметить посещённым">
+                      ${isDone ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+                    </button>
+                    <div class="stop-content">
+                      <div class="stop-top">
+                        <div class="stop-name">${stop.name}</div>
+                        <div class="stop-time">${stop.time}</div>
+                      </div>
+                      <div class="stop-tags">
+                        <span class="badge ${prioClass}">${stop.priority}</span>
+                        ${stop.isNew ? `<span class="badge badge-new">НОВОЕ</span>` : ""}
+                        ${stop.moved ? `<span class="badge">${stop.moved}</span>` : ""}
+                      </div>
+                      <p class="stop-desc">${stop.desc}</p>
+                      <div class="stop-details">
+                        <div>Переход: ${stop.walkFromPrev}</div>
+                        <div>${stop.verified}</div>
+                      </div>
+                      <div class="stop-footer">
+                        <a class="btn btn-sm" href="${stop.url}" target="_blank" rel="noopener">Открыть точку на карте</a>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+
+        card.querySelector(".day-header").addEventListener("click", () => {
+          if (openDays.has(route.id)) {
+            openDays.delete(route.id);
+          } else {
+            openDays.add(route.id);
+          }
+          card.classList.toggle("open");
+        });
+
+        card.querySelector(".copy-btn").addEventListener("click", () => copyDayLinks(route));
+
+        card.querySelectorAll(".check-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = btn.closest(".stop-item");
+            const sid = item.dataset.stop;
+            state.done[sid] = !state.done[sid];
+            if (!state.done[sid]) delete state.done[sid];
+            saveState();
+            updateGlobalProgress();
+            render();
+          });
+        });
+
+        list.appendChild(card);
+      });
+
+      updateGlobalProgress();
+    }
+
+    // Tabs
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        document.getElementById("tab-routes").classList.toggle("hidden", target !== "routes");
+        document.getElementById("tab-info").classList.toggle("hidden", target !== "info");
+      });
+    });
+
+    // Mood filter
+    document.getElementById("moodBar").addEventListener("click", e => {
+      const chip = e.target.closest(".mood-chip");
+      if (!chip) return;
+      document.querySelectorAll(".mood-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentMood = chip.dataset.mood;
+      render();
+    });
+
+    // Search
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    searchInput.addEventListener("input", () => {
+      currentQuery = searchInput.value;
+      searchClear.classList.toggle("visible", currentQuery.length > 0);
+      render();
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      currentQuery = "";
+      searchClear.classList.remove("visible");
+      render();
+    });
+
+    // Expand / collapse
+    document.getElementById("btnExpandAll").addEventListener("click", () => {
+      ROUTES.forEach(r => openDays.add(r.id));
+      render();
+    });
+    document.getElementById("btnCollapseAll").addEventListener("click", () => {
+      openDays.clear();
+      render();
+    });
+
+    // Export / import progress between two iPhones
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const code = JSON.stringify(Object.keys(state.done));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast("Код прогресса скопирован — отправь Лене"));
+      } else {
+        prompt("Скопируй код прогресса:", code);
+      }
+    });
+
+    document.getElementById("btnImport").addEventListener("click", () => {
+      const raw = prompt("Вставь код прогресса:");
+      if (!raw) return;
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) throw new Error();
+        state.done = {};
+        arr.forEach(id => { state.done[id] = true; });
+        saveState();
+        render();
+        showToast("Прогресс загружен");
+      } catch {
+        showToast("Неверный формат кода");
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Сбросить все отметки о посещённых местах?")) return;
+      state = { done: {} };
+      saveState();
+      render();
+      showToast("Отметки сброшены");
+    });
+
+    render();
+  </script>
+</body>
+</html>
