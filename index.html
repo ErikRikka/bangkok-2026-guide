@@ -680,8 +680,9 @@
       </div>
 
       <div class="section-card">
-        <h2>Новые находки на свободный день (13 декабря)</h2>
+        <h2>Новые находки на свободные дни (до 24 декабря)</h2>
         <ul>
+          <li><strong>Вечерний или закатный круиз по Чао Прайя</strong> — отправление от ICONSIAM или Asiatique (рядом с BTS Saphan Taksin). Варианты: White Orchid River Cruise (~699 THB закат / ~750–900 THB вечер), Chao Phraya Princess (~920–1 200 THB), Meridian Cruise (~650–900 THB). Бронируйте заранее онлайн с пометкой <em>open-air rooftop</em> и приходите за 30–40 мин до отплытия.</li>
           <li><strong>Treasure Factory (Sukhumvit 39 или On Nut)</strong> — японская сеть кондиционируемых секонд-хендов: одежда, сумки, аксессуары, винтажная техника. Спокойнее и чище рынков. <a href="https://www.google.com/maps/search/?api=1&query=Treasure+Factory+Sukhumvit+39" target="_blank" style="text-decoration:underline;">Открыть на карте</a></li>
           <li><strong>Pattavikorn Market</strong> — гигантский бюджетный секонд-хенд (вещи от 20–50 THB), но ехать 60–80 мин на Grab — только если Red Building и Srinakarin не хватило. <a href="https://www.google.com/maps/search/?api=1&query=Pattavikorn+Market+Bangkok" target="_blank" style="text-decoration:underline;">Открыть на карте</a></li>
         </ul>
@@ -1153,8 +1154,8 @@
         transportOut: "От Wat Kalayanamit — Grab ~15 мин до Soi Sathon 21 или паром обратно через реку.",
         mapRoutes: [
           {
-            label: "Маршрут 1/2: ICONSIAM -> Wat Prayoon",
-            url: "https://www.google.com/maps/dir/?api=1&origin=ICONSIAM&destination=Wat+Prayurawongsawat&waypoints=Tha+Din+Daeng+Market+Bangkok&travelmode=walking"
+            label: "Маршрут 1/2: Corgi Cafe -> ICONSIAM -> Wat Prayoon",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Corgi+in+the+Garden+Charoen+Nakhon+Bangkok&destination=Wat+Prayurawongsawat&waypoints=ICONSIAM%7CTha+Din+Daeng+Market+Bangkok&travelmode=walking"
           },
           {
             label: "Маршрут 2/2: Wat Prayoon -> Wat Kalayanamit",
@@ -1163,11 +1164,22 @@
         ],
         stops: [
           {
+            id: "d6-s0",
+            name: "CORGI IN THE GARDEN (корги-кафе)",
+            priority: "ОПЦИЯ",
+            isNew: true,
+            time: "10:30–11:30",
+            walkFromPrev: "10 мин пешком от ICONSIAM / BTS Charoen Nakhon",
+            desc: "Кафе с корги на Charoen Nakhon 10 Alley. Сеансы по ~1 часу по расписанию (с 10:00 до 18:00), лучше бронировать слот заранее.",
+            verified: "Проверено: 240/1 Soi Charoen Nakhon 10 (переехали сюда из Kalapapruek). 350 THB/чел (1 напиток включён), корм ~100 THB.",
+            url: "https://www.google.com/maps/search/?api=1&query=Corgi+in+the+Garden+240+Charoen+Nakhon+10+Bangkok"
+          },
+          {
             id: "d6-s1",
             name: "ICONSIAM / SookSiam",
             priority: "MUST",
-            time: "11:00–12:15",
-            walkFromPrev: "Старт рядом с домом",
+            time: "11:40–12:40",
+            walkFromPrev: "10 мин от корги-кафе (или сразу с парома)",
             desc: "Крытый гастрономический «город-рынок» на 1-м этаже ICONSIAM с региональной кухней всех частей Таиланда.",
             verified: "Открыто ежедневно 10:00–22:00.",
             url: "https://www.google.com/maps/search/?api=1&query=ICONSIAM+SookSiam"
@@ -1223,6 +1235,17 @@
             desc: "Монументальный китайско-тайский храм прямо на берегу реки с гигантским сидящим Буддой и огромным колоколом.",
             verified: "Оценка: ~08:00–17:00, вход бесплатный.",
             url: "https://www.google.com/maps/search/?api=1&query=Wat+Kalayanamit"
+          },
+          {
+            id: "d6-s7",
+            name: "Вечерний или закатный круиз по Чао Прайя",
+            priority: "ПО СИЛАМ",
+            isNew: true,
+            time: "17:00 / 19:30",
+            walkFromPrev: "Отправление от ICONSIAM Pier или Asiatique",
+            desc: "Красивое завершение дня на воде: White Orchid (~699 THB закат / ~750–900 THB вечер), Chao Phraya Princess (~920–1 200 THB) или Meridian (~650–900 THB).",
+            verified: "Совет: бронировать онлайн заранее с пометкой на открытую верхнюю палубу (rooftop), приходить за 30–40 мин до отплытия.",
+            url: "https://www.google.com/maps/search/?api=1&query=ICONSIAM+Pier+Bangkok"
           }
         ]
       },
@@ -1241,8 +1264,8 @@
         transportOut: "От Mahanakhon: 1 остановка BTS (Chong Nonsi -> Surasak) или 15 мин пешком до дома.",
         mapRoutes: [
           {
-            label: "Весь маршрут: Saphan Taksin -> Mahanakhon",
-            url: "https://www.google.com/maps/dir/?api=1&origin=Saphan+Taksin+BTS&destination=King+Power+Mahanakhon&waypoints=Prachak+Roasted+Duck%7CAssumption+Cathedral+Bangkok%7CTCDC+Bangkok%7CSri+Maha+Mariamman+Temple+Bangkok&travelmode=walking"
+            label: "Весь маршрут: Saphan Taksin -> Empire Tower -> Mahanakhon",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Saphan+Taksin+BTS&destination=King+Power+Mahanakhon&waypoints=Prachak+Roasted+Duck%7CAssumption+Cathedral+Bangkok%7CTCDC+Bangkok%7CSri+Maha+Mariamman+Temple+Bangkok%7CEmpire+Tower+Bangkok&travelmode=walking"
           }
         ],
         stops: [
@@ -1288,22 +1311,22 @@
           },
           {
             id: "d7-s5",
-            name: "Кофе-пауза перед закатом: Sarnies / Silom",
-            priority: "ПО СИЛАМ",
+            name: "% Arabica Bangkok Empire Tower (55 этаж)",
+            priority: "MUST",
             isNew: true,
-            time: "15:30–16:25",
-            walkFromPrev: "5–10 мин пешком",
-            desc: "Короткий перерыв в прохладе (например, спешелти-кофейня в районе Silom / Chong Nonsi), чтобы выйти к Mahanakhon ровно под закат.",
-            verified: "Удобно скоротать час до лифта на SkyWalk.",
-            url: "https://www.google.com/maps/search/?api=1&query=Sarnies+Bangkok"
+            time: "15:35–16:35",
+            walkFromPrev: "12 мин от храма (рядом с BTS Chong Nonsi)",
+            desc: "Панорамный вид на Sathon и небоскрёб Mahanakhon с 55-го этажа по цене чашки кофе (~100–200+ THB) — отличная бесплатная альтернатива или разогрев перед SkyWalk.",
+            verified: "Проверено: Level 55, EA, Empire Tower; ежедневно 07:00–21:00. Лучше днём или за 1–1,5 ч до заката (вечером в белом интерьере сильные блики на стёклах).",
+            url: "https://www.google.com/maps/search/?api=1&query=Arabica+Bangkok+Empire+Tower"
           },
           {
             id: "d7-s6",
             name: "King Power Mahanakhon SkyWalk",
-            priority: "MUST",
+            priority: "ОПЦИЯ",
             time: "16:45–18:30",
-            walkFromPrev: "10–12 мин пешком",
-            desc: "Смотровая на высоте 314 м со стеклянным полом и обзором на 360 градусов. Приходите за час до заката (~17:50) из-за очереди на лифт.",
+            walkFromPrev: "4 мин через переход от Empire Tower",
+            desc: "Смотровая на высоте 314 м со стеклянным полом и обзором на 360 градусов. Если хватило вида из % Arabica на 55-м этаже — можно смело пропустить и сэкономить.",
             verified: "Проверено: на кассе 1 000 THB (до 15:30) / 1 200 THB (с 15:30). Онлайн (Klook/Trip) бывает выгоднее.",
             url: "https://www.google.com/maps/search/?api=1&query=King+Power+Mahanakhon"
           }
