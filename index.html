@@ -1069,7 +1069,7 @@
         num: 5,
         date: "07.12 · Понедельник",
         holiday: "Перенесённый выходной",
-        title: "One Bangkok, вараны в Lumphini и закат на Benjakitti",
+        title: "Lumphini -> Green Bridge -> Benjakitti -> ужин в IKEA",
         color: "#2e9e50",
         time: "14:00–19:30",
         walk: "4–5,5 км",
@@ -1077,11 +1077,15 @@
         moods: ["parks", "photo", "chill"],
         warning: "Бассейн убран по запросу — получился спокойный дневной маршрут без спешки, подогнанный точно под закат на озере Benjakitti (~17:50).",
         transportIn: "От Soi Sathon 21: BTS Surasak -> Sala Daeng (2 остановки, ~5 мин!) + 10 мин пешком или 1 остановка MRT до Lumphini.",
-        transportOut: "От Asok: MRT Sukhumvit -> Si Lom -> BTS Sala Daeng -> Surasak (~20 мин) или Grab.",
+        transportOut: "От IKEA (EMSPHERE): BTS Phrom Phong -> Siam -> Surasak (~25 мин, пересадка на Siam) или Grab ~25–35 мин.",
         mapRoutes: [
           {
-            label: "Весь маршрут: One Bangkok -> Terminal 21",
-            url: "https://www.google.com/maps/dir/?api=1&origin=One+Bangkok&destination=Terminal+21+Asok&waypoints=Lumphini+Park+Bangkok%7CGreen+Bridge+Bangkok%7CBenjakitti+Forest+Park%7CBenjakitti+Park+Lake&travelmode=walking"
+            label: "Пешком 1/2: Lumphini -> Green Bridge -> Benjakitti",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Lumphini+Park+Bangkok&destination=Benjakitti+Park+Lake&waypoints=Green+Bridge+Bangkok%7CBenjakitti+Forest+Park&travelmode=walking"
+          },
+          {
+            label: "Пешком 2/2: Benjakitti -> IKEA Sukhumvit",
+            url: "https://www.google.com/maps/dir/?api=1&origin=Benjakitti+Park+Lake&destination=IKEA+Sukhumvit+EMSPHERE&travelmode=walking"
           }
         ],
         stops: [
@@ -1128,14 +1132,14 @@
           },
           {
             id: "d5-s5",
-            name: "Ужин в Asok: Terminal 21 (Pier 21) / Kub Kao Kub Pla",
-            priority: "ОПЦИЯ",
+            name: "Ужин в IKEA Sukhumvit (EMSPHERE)",
+            priority: "MUST",
             isNew: true,
-            time: "18:20–19:30",
-            walkFromPrev: "12–15 мин от озера",
-            desc: "Pier 21 (5-й этаж Terminal 21) — лучший бюджетный фудкорт города (40–70 THB за блюдо). Если хочется ресторан с тайской кухней — Kub Kao Kub Pla.",
-            verified: "Открыто ежедневно до 22:00.",
-            url: "https://www.google.com/maps/search/?api=1&query=Terminal+21+Asok"
+            time: "18:30–19:45",
+            walkFromPrev: "~20–25 мин пешком (1,5–2 км) или BTS Asok -> Phrom Phong (1 остановка)",
+            desc: "Городской IKEA внутри ТЦ EMSPHERE у BTS Phrom Phong: ресторан с фрикадельками и шведской едой, бистро на выходе. Запасной план рядом — фудкорты Emporium / EmQuartier через дорогу.",
+            verified: "Не проверено: часы работы ресторана (обычно до ~21:00–22:00) — гляньте в Google Maps перед выходом. 7 декабря — выходной, может быть очередь.",
+            url: "https://www.google.com/maps/search/?api=1&query=IKEA+Sukhumvit+EMSPHERE"
           }
         ]
       },
