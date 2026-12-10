@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#0b0c0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <title>Бангкок 2026 — Рикка и Лена</title>
   <style>
     :root {
@@ -107,6 +109,63 @@
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .refresh-btn:active {
+      opacity: 0.7;
+    }
+
+    .refresh-btn.has-update {
+      background: var(--new-bg);
+      border-color: var(--new-border);
+      color: var(--new-text);
+    }
+
+    .update-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--new-bg);
+      border: 1px solid var(--new-border);
+      color: var(--new-text);
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .update-banner.visible {
+      display: flex;
+    }
+
+    .update-banner button {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--new-text);
+      color: var(--bg);
       white-space: nowrap;
     }
 
@@ -611,8 +670,17 @@
   <header class="header">
     <div class="header-inner">
       <div class="header-top">
-        <div class="brand">Бангкок 2026 <span>Рикка и Лена</span></div>
-        <div class="progress-pill" id="globalProgress">0 / 0</div>
+        <div class="brand">Бангкок 2026 <span id="appVersion">v1.2</span></div>
+        <div class="header-right">
+          <div class="progress-pill" id="globalProgress">0 / 0</div>
+          <button class="refresh-btn" id="btnRefresh" type="button" title="Обновить гид" aria-label="Обновить гид">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="update-banner" id="updateBanner">
+        <span id="updateBannerText">Доступна новая версия</span>
+        <button id="btnBannerRefresh" type="button">Обновить</button>
       </div>
       <div class="nav-tabs">
         <button class="nav-tab active" data-tab="routes">Маршруты</button>
@@ -703,6 +771,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const APP_VERSION = "v1.2";
     const ROUTES = [
       {
         id: "day-1",
@@ -1885,6 +1954,38 @@
       saveState();
       render();
       showToast("Отметки сброшены");
+    });
+
+    // Cache-busting refresh (preserves localStorage on same origin)
+    function forceRefresh() {
+      showToast("Обновляю гид...");
+      const url = new URL(location.href);
+      url.searchParams.set("r", String(Date.now()));
+      location.replace(url.toString());
+    }
+
+    document.getElementById("btnRefresh").addEventListener("click", forceRefresh);
+    document.getElementById("btnBannerRefresh").addEventListener("click", forceRefresh);
+
+    // Background version check when app opens or returns to foreground
+    async function checkForUpdate() {
+      if (!location.protocol.startsWith("http")) return;
+      try {
+        const res = await fetch(`${location.pathname}?check=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const html = await res.text();
+        const m = html.match(/const APP_VERSION = "([^"]+)"/);
+        if (m && m[1] && m[1] !== APP_VERSION) {
+          document.getElementById("updateBannerText").textContent = `Доступна версия ${m[1]}`;
+          document.getElementById("updateBanner").classList.add("visible");
+          document.getElementById("btnRefresh").classList.add("has-update");
+        }
+      } catch {}
+    }
+
+    checkForUpdate();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") checkForUpdate();
     });
 
     render();
